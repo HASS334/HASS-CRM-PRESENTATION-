@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HASS Equity CRM — Investor Deck</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1437;--navyMid:#0D1F3C;
+  --teal:#0D9E8A;--tealLight:#E0F5F2;--tealBorder:#9FE1CB;
+  --gold:#E8B84B;--goldLight:#FDF3D8;
+  --white:#FFFFFF;--off:#F8FAFC;
+  --gray:#94A3B8;--grayL:#E2E8F0;
+  --red:#E84B4B;--green:#1D9E75;--blue:#3B82F6;--purple:#7C3AED;
+  --orange:#EA7316;
+  --sbg:#EAF3DE;--stxt:#27500A;--sbdr:#C0DD97;
+  --ibg:#E6F1FB;--itxt:#0C447C;--ibdr:#B5D4F4;
+  --wbg:#FAEEDA;--wtxt:#633806;--wbdr:#FAC775;
+  --dbg:#FCEBEB;--dtxt:#791F1F;--dbdr:#F7C1C1;
+  --pbg:#F5F3FF;--ptxt:#5B21B6;--pbdr:#C4B5FD;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--off);color:var(--navy);min-height:100vh;display:flex;flex-direction:column}
+.hdr{background:var(--navy);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:10px}
+.logo{font-size:15px;font-weight:700;color:white;white-space:nowrap;flex-shrink:0}.logo span{color:var(--teal)}
+.nav{display:flex;gap:3px;flex-wrap:wrap}
+.nb{padding:5px 11px;border-radius:20px;border:0.5px solid rgba(255,255,255,0.2);background:transparent;font-size:10.5px;color:rgba(255,255,255,0.55);cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.nb:hover{background:rgba(255,255,255,0.1);color:white}
+.nb.on{background:var(--teal);color:white;border-color:var(--teal)}
+.main{flex:1;padding:32px 24px;max-width:1060px;margin:0 auto;width:100%}
+.slide{display:none;animation:fi .22s ease}
+.slide.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.stag{font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:6px}
+.stitle{font-size:32px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.15}
+.ssub{font-size:13.5px;color:var(--gray);margin-bottom:24px;line-height:1.6}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:white;border:1px solid var(--grayL);border-radius:12px;padding:16px;cursor:pointer;transition:all .18s}
+.card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 16px rgba(13,158,138,0.09)}
+.acc{height:3px;border-radius:2px;margin-bottom:11px}
+.ctitle{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.cbody{font-size:12px;color:var(--gray);line-height:1.6}
+.hint{font-size:10px;color:var(--teal);margin-top:7px;opacity:0;transition:opacity .15s}
+.card:hover .hint{opacity:1}
+.ep{display:none;margin-top:11px;background:var(--off);border-radius:9px;padding:13px;border-left:3px solid var(--teal);animation:fi .2s ease}
+.ep.on{display:block}
+.et{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.eb{font-size:12px;color:var(--gray);line-height:1.65}
+.ibox{background:var(--ibg);border:1px solid var(--ibdr);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--itxt);margin-bottom:16px;font-weight:500}
+.sbox{background:var(--sbg);border:1px solid var(--sbdr);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--stxt);font-weight:500;margin-top:12px}
+.wbox{background:var(--wbg);border:1px solid var(--wbdr);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--wtxt);margin-top:12px}
+
+/* FLOW */
+.flow-wrap{overflow-x:auto;padding:4px 0 10px;margin-bottom:6px}
+.flow-row{display:flex;align-items:flex-start;gap:0;min-width:fit-content}
+.fstep{min-width:120px;flex:1}
+.fbox{border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .18s;border:1.5px solid var(--grayL);background:white}
+.fbox:hover{transform:translateY(-3px);box-shadow:0 5px 16px rgba(0,0,0,0.08)}
+.fnum{font-size:19px;font-weight:700;margin-bottom:3px}
+.flbl{font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.fsub{font-size:10px;color:var(--gray)}
+.arr{display:flex;align-items:center;padding:0 4px;color:var(--gray);font-size:14px;padding-top:16px;flex-shrink:0}
+.sec-label{font-size:10.5px;color:var(--teal);font-weight:700;margin-bottom:7px;text-transform:uppercase;letter-spacing:.07em}
+
+/* ARCH */
+.alayer{border-radius:10px;padding:12px 15px;margin-bottom:9px;cursor:pointer;transition:all .15s;border:1px solid transparent}
+.alayer:hover{transform:translateX(-3px)}
+.atitle{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.achips{display:flex;gap:6px;flex-wrap:wrap}
+.achip{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.15)}
+
+/* TIMELINE */
+.tl{padding:4px 0}
+.tlitem{display:flex;gap:16px;margin-bottom:16px}
+.tldot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.tlcnt{flex:1;padding-top:4px}
+.tlph{font-size:10px;color:var(--gray);margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.tltitle{font-size:14.5px;font-weight:600;color:var(--navy);margin-bottom:3px;cursor:pointer}
+.tltitle:hover{color:var(--teal)}
+.tlitems{font-size:12px;color:var(--gray);line-height:1.6}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.scard{background:white;border:1px solid var(--grayL);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all .18s}
+.scard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.snum{font-size:32px;font-weight:700;margin-bottom:4px}
+.slbl{font-size:11px;color:var(--gray)}
+
+/* TIERS */
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tier{background:white;border:1px solid var(--grayL);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all .18s}
+.tier:hover{transform:translateY(-3px);box-shadow:0 5px 20px rgba(0,0,0,0.07)}
+.tier.ft{border:2px solid var(--teal)}
+.tbadge{background:var(--teal);color:white;font-size:10px;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:7px;font-weight:700}
+.tname{font-size:17px;font-weight:700;margin-bottom:4px}
+.tprice{font-size:26px;font-weight:700;margin-bottom:13px;font-family:monospace}
+.titem{font-size:12px;color:var(--gray);padding:5px 0;border-bottom:1px solid var(--grayL);text-align:right}
+.titem:last-child{border:none}
+
+/* COMPARE */
+.ctable{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.ctable th{color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:7px 10px;border-bottom:1px solid var(--grayL);font-size:10px}
+.ctable td{padding:8px 10px;border-bottom:1px solid var(--grayL)}
+.ctable tr.us{background:var(--sbg)}
+.ctable tr.us td{color:var(--stxt);font-weight:600}
+.ck{color:var(--green);font-size:14px;text-align:center}
+.cx{color:var(--red);font-size:14px;text-align:center}
+.cm{color:var(--gray);font-size:12px;text-align:center}
+
+/* MOCKUP */
+.mock{display:grid;grid-template-columns:120px 1fr 178px;border:1px solid var(--grayL);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.msb{background:var(--navy);padding:13px}
+.mmain{padding:16px;background:white}
+.msum{background:var(--off);padding:13px;border-right:1px solid var(--grayL)}
+.sbsec{font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;margin-top:11px}
+.sbsec:first-child{margin-top:0}
+.sbitem{padding:6px 8px;border-radius:7px;font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:2px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .12s}
+.sbitem.on{background:var(--teal);color:white}
+.sbitem:hover:not(.on){background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.75)}
+.lk{font-size:9px;background:rgba(232,184,75,0.2);color:var(--gold);padding:1px 5px;border-radius:7px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--grayL)}
+.mrow:last-child{border:none}
+.mlbl{font-size:11px;color:var(--gray)}
+.mval{font-size:12px;font-weight:600;font-family:monospace}
+
+/* AI CARDS */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.aicard{border-radius:12px;padding:16px;border:1px solid;cursor:pointer;transition:all .18s}
+.aicard:hover{transform:translateY(-2px)}
+.aitag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.aititle{font-size:14px;font-weight:600;margin-bottom:4px}
+.aibody{font-size:12px;line-height:1.6}
+
+/* ACQUISITION TAB PREVIEW */
+.acq-box{background:white;border:1px solid var(--grayL);border-radius:12px;padding:16px;margin-top:12px}
+.acq-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.acq-badge{background:var(--pbg);color:var(--ptxt);border:1px solid var(--pbdr);font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
+.acq-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acq-card{background:var(--off);border-radius:8px;padding:10px;border:1px solid var(--grayL)}
+.acq-addr{font-size:11px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.acq-meta{font-size:10px;color:var(--gray)}
+.acq-badge2{font-size:9px;padding:2px 7px;border-radius:12px;display:inline-block;margin-top:4px}
+
+/* FOOTER */
+.ftr{background:white;border-top:1px solid var(--grayL);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0}
+.ftr button{padding:7px 18px;border-radius:8px;border:1px solid var(--grayL);background:white;font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s}
+.ftr button:hover{border-color:var(--teal);color:var(--teal)}
+.dots{display:flex;gap:4px;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--grayL);cursor:pointer;transition:all .2s}
+.dot.on{background:var(--teal);width:16px;border-radius:3px}
+.ctr{font-size:11.5px;color:var(--gray);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">HASS <span>Equity</span> CRM</div>
+  <div class="nav" id="nav">
+    <button class="nb on" onclick="go(0)">מבוא</button>
+    <button class="nb" onclick="go(1)">הבעיה</button>
+    <button class="nb" onclick="go(2)">הפתרון</button>
+    <button class="nb" onclick="go(3)">זרימה מלאה</button>
+    <button class="nb" onclick="go(4)">ארכיטקטורה</button>
+    <button class="nb" onclick="go(5)">Lead In</button>
+    <button class="nb" onclick="go(6)">Rehab SOW</button>
+    <button class="nb" onclick="go(7)">Tenant AI</button>
+    <button class="nb" onclick="go(8)">שכבת AI</button>
+    <button class="nb" onclick="go(9)">צוות ואקווזישנים</button>
+    <button class="nb" onclick="go(10)">שוק</button>
+    <button class="nb" onclick="go(11)">טיירים</button>
+    <button class="nb" onclick="go(12)">רואדמאפ</button>
+    <button class="nb" onclick="go(13)" style="background:rgba(124,58,237,0.3);border-color:rgba(124,58,237,0.6);color:rgba(200,180,255,0.9)">REIT Partnership</button>
+    <button class="nb" id="lang-btn" onclick="toggleLang()" style="margin-right:8px;border-color:rgba(255,255,255,0.4);color:rgba(255,255,255,0.8)">EN</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- 0 · מבוא -->
+<div class="slide on" id="s0">
+  <div class="stag">HASS Equity CRM · 2026</div>
+  <div class="stitle">מערכת ניהול עסקאות נדל"ן מהדור הבא</div>
+  <div class="ssub">3 מערכות בפלטפורמה אחת · AI-Powered · לחץ על כל כרטיסייה לפירוט</div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="card" onclick="tog('i0a')">
+      <div class="acc" style="background:var(--red)"></div>
+      <div class="ctitle">הבעיה שאנחנו פותרים</div>
+      <div class="cbody">אקסלים, ניתוח איטי, הולסיילרים שמשקרים, אין רצף בין עסקה לשיפוץ לדייר</div>
+      <div class="hint">לחץ ↓</div>
+      <div class="ep" id="i0a"><div class="et">3 עולמות נפרדים שצריכים להיות אחד</div><div class="eb">היום משקיע משתמש ב-DealCheck לניתוח, Buildium לשיפוצים, TurboTenant לדיירים — 3 מינויים, 3 כלים, אין רצף. HASS Equity מחבר את כל השלשה.</div></div>
+    </div>
+    <div class="card" onclick="tog('i0b')">
+      <div class="acc" style="background:var(--teal)"></div>
+      <div class="ctitle">3 מערכות · פלטפורמה אחת</div>
+      <div class="cbody">Deal Pipeline + מחשבון AI · Rehab SOW · Tenant Management — מחוברים ואוטומטיים</div>
+      <div class="hint">לחץ ↓</div>
+      <div class="ep" id="i0b"><div class="et">מה כבר עובד היום</div><div class="eb">Pipeline מלא עם 6 שלבים. מחשבון BRRRR/Flip/SF/Sub2 בזמן אמת עם autosave. AI Analyzer + PSA Scanner. Under Contract עם deadlines. Rehab SOW עם Magic Link. TypeScript — אפס שגיאות.</div></div>
+    </div>
+    <div class="card" onclick="tog('i0c')">
+      <div class="acc" style="background:var(--gold)"></div>
+      <div class="ctitle">SaaS מדרגי</div>
+      <div class="cbody">Free / Pro $49 / Max $149 · עברית / ספרדית / אנגלית / פורטוגזית</div>
+      <div class="hint">לחץ ↓</div>
+      <div class="ep" id="i0c"><div class="et">3 כלים נפרדים = $42/mo מינימום. HASS Equity = $49/mo הכל</div><div class="eb">DealCheck Pro $20 + TurboTenant Premium $12 + כלי שיפוץ = $42+/mo. אנחנו $49/mo עם AI, SF/Sub2, Rehab, Tenant — ועם שפה בספרדית שאף אחד לא עושה.</div></div>
+    </div>
+  </div>
+  <div class="ibox">לחץ על כל שקף בתפריט · כל element לחיץ ומרחיב · חצים ← → לניווט</div>
+</div>
+
+<!-- 1 · הבעיה -->
+<div class="slide" id="s1">
+  <div class="stag" id="s1-tag" id="s1-tag">01 · הבעיה</div>
+  <div class="stitle">למה עדיין עובדים עם אקסל?</div>
+  <div class="ssub">לחץ על כל בעיה לפירוט</div>
+  <div class="g2">
+    <div class="card" onclick="tog('p1')"><div style="display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;margin-bottom:8px;background:var(--dbg);color:var(--dtxt)">כאב #1</div><div class="ctitle">אקסל שנאים זה את זה</div><div class="cbody">עשרות עסקאות בגיליונות שונים — נתונים אובדים, שגיאות, אין היסטוריה מוסדית</div><div class="ep" id="p1"><div class="et">מה קורה בפועל</div><div class="eb">VA מעדכן גיליון אחד. המשקיע פותח אחר. מי צודק? אין דרך לדעת. VA עוזב — נתונים הולכים. בסקייל של 100 עסקאות + 3 VA-ים המערכת מתפרקת לגמרי.</div></div></div>
+    <div class="card" onclick="tog('p2')"><div style="display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;margin-bottom:8px;background:var(--dbg);color:var(--dtxt)">כאב #2</div><div class="ctitle">ניתוח איטי מדי</div><div class="cbody">60 שניות להחליט — בלי כלי מהיר מפסידים את העסקה הטובה לטובת מישהו אחר</div><div class="ep" id="p2"><div class="et">הבעיה האמיתית</div><div class="eb">הולסיילר שולח 10 עסקאות בשבוע. 9 זבל. 1 זהב. המשקיע עם כלי מחשב ב-60 שניות ומחליט. בלי כלי — שעתיים אחר כך העסקה כבר נמכרה.</div></div></div>
+    <div class="card" onclick="tog('p3')"><div style="display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;margin-bottom:8px;background:var(--wbg);color:var(--wtxt)">כאב #3</div><div class="ctitle">הולסיילרים תמיד משקרים</div><div class="cbody">ARV מוגזם, sqft שגוי, שיפוץ מוזל — אין כלי שמאמת ומזהיר את המשקיע</div><div class="ep" id="p3"><div class="et">מה בדיוק הם עושים</div><div class="eb">מחשבים sqft עם כל הקומות. ARV = הנכס הכי יקר בשכונה. שיפוץ $20K שהוא $45K. המערכת מציגה "לאמת בנפרד" ומזכירה לבדוק כל נתון לפני החלטה.</div></div></div>
+    <div class="card" onclick="tog('p4')"><div style="display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;margin-bottom:8px;background:var(--wbg);color:var(--wtxt)">כאב #4</div><div class="ctitle">אין רצף אחרי הסגירה</div><div class="cbody">עסקה נסגרת → מה עכשיו? שיפוץ ודיירים מנוהלים בכלים אחרים, אין קישור</div><div class="ep" id="p4"><div class="et">הפתרון שלנו</div><div class="eb">Closed Won → Rehab SOW נפתח אוטומטית עם כל נתוני הנכס. שיפוץ גמר → Tenant Management מופעל. הכל בפלטפורמה אחת, נתונים עוברים, אין כפילות.</div></div></div>
+  </div>
+  <div class="sbox">משקיע ממוצע מבלה 3-4 שעות בשבוע על ניהול נתונים — במקום על עסקאות</div>
+</div>
+
+<!-- 2 · הפתרון -->
+<div class="slide" id="s2">
+  <div class="stag" id="s2-tag" id="s2-tag">02 · הפתרון</div>
+  <div class="stitle">3 מערכות · פלטפורמה אחת</div>
+  <div class="ssub">לחץ על כל מודול לפירוט</div>
+  <div class="ibox">עקרון מרכזי: שום דיל לא נכנס לפייפליין בלי לעבור דרך המחשבון</div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="card" onclick="tog('f1')"><div class="acc" style="background:var(--teal)"></div><div class="ctitle">Deal Pipeline</div><div class="cbody">מחשבון Real-Time · BRRRR/Flip/SF/Sub2 · AI Analyzer · 6 שלבים · strategy_selected בכל טאב</div><div class="hint">לחץ ↓</div><div class="ep" id="f1"><div class="et">לב המערכת</div><div class="eb">LTC/LTV, IO vs Amortized, Points, NOI 40% rule, DSCR, Cash Flow, Liquidity Required, Reverse Calculator. כל שינוי → מתעדכן מיידית. Autosave 1.5s. strategy_selected נשמר בDB ועובר לכל טאב.</div></div></div>
+    <div class="card" onclick="tog('f2')"><div class="acc" style="background:var(--orange)"></div><div class="ctitle">Rehab SOW</div><div class="cbody">נפתח אוטומטית ב-Closed Won · Magic Link לקבלן · Milestones · AI בקרה</div><div class="hint">לחץ ↓</div><div class="ep" id="f2"><div class="et">עולם שלם</div><div class="eb">קבלן מקבל Magic Link בלי הרשמה. Milestones עם תמונות, תשלומים, OCR קבלות. Dashboard תקציב vs בפועל. AI מתריע על חריגות. ציון קבלן מצטבר.</div></div></div>
+    <div class="card" onclick="tog('f3')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">Tenant Management</div><div class="cbody">נפתח אחרי שיפוץ · קריאות שירות · AI זיהוי דיירים בעיתיים · Inspection תקופתי</div><div class="hint">לחץ ↓</div><div class="ep" id="f3"><div class="et">כמו TurboTenant — עם AI שמגן על המשקיע</div><div class="eb">פתיחת קריאות דיירים, מצב כל נכס, Inspection tracking, שכר דירה אוטומטי. AI מנטר דפוסי התנהגות ומזהיר על דיירים בעיתיים לפני שהבעיה מתפתחת.</div></div></div>
+  </div>
+  <div class="g2">
+    <div class="card" onclick="tog('f4')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">AI Deal Intelligence</div><div class="cbody">ניתוח אוטומטי · PSA Scanner · Inspection · Buy Box Bot (Q3) · Deal Closer (Q4)</div><div class="hint">לחץ ↓</div><div class="ep" id="f4"><div class="et">4 שכבות AI שבונות את עצמן</div><div class="eb">AI Analyzer (היום) → AI Agents PSA+Inspection (Q2) → Buy Box Bot MLS 24/7 (Q3) → Deal Closer תקשורת+follow-ups (Q4). כל שכבה לומדת מנתוני הפלטפורמה.</div></div></div>
+    <div class="card" onclick="tog('f5')"><div class="acc" style="background:var(--blue)"></div><div class="ctitle">צוות ואקווזישנים</div><div class="cbody">VA + Finders + Bots במערכת · טאב Acquisitions ייעודי · Max tier בלבד</div><div class="hint">לחץ ↓</div><div class="ep" id="f5"><div class="et">ניהול אופרציה מלאה</div><div class="eb">Max tier: VA ו-Finders בתוך המערכת עם הרשאות RLS. Bots של אקווזישנים מציפים עסקאות ישירות לפייפליין. טאב Acquisitions עם כל הליידים שהוכנסו ע"י הצוות — הכל מרכזי.</div></div></div>
+  </div>
+</div>
+
+<!-- 3 · זרימה מלאה -->
+<div class="slide" id="s3">
+  <div class="stag" id="s3-tag" id="s3-tag">03 · זרימה מלאה</div>
+  <div class="stitle">ממשתמש לדייר</div>
+  <div class="ssub">3 מערכות מחוברות · לחץ על כל שלב</div>
+
+  <div class="sec-label" style="color:var(--teal)">א — Deal Pipeline</div>
+  <div class="flow-wrap">
+    <div class="flow-row">
+      <div class="fstep"><div class="fbox" onclick="tog('st1')" style="border-color:var(--blue);background:var(--ibg)"><div class="fnum" style="color:var(--blue)">01</div><div class="flbl">ליד נכנס</div><div class="fsub">הולסיילר/Zillow/Bot</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('st2')" style="border-color:var(--teal);background:var(--tealLight)"><div class="fnum" style="color:var(--teal)">02</div><div class="flbl">Lead In</div><div class="fsub">מחשבון 60 שניות</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('st3')" style="border-color:var(--gold);background:var(--goldLight)"><div class="fnum" style="color:var(--gold)">03</div><div class="flbl">Pass / Save</div><div class="fsub">לא עובר → Lost + AI</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('st4')"><div class="fnum" style="color:var(--gray)">04</div><div class="flbl">Negotiation</div><div class="fsub">Psychology Hub</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('st5')"><div class="fnum" style="color:var(--gray)">05</div><div class="flbl">Under Contract</div><div class="fsub">EMD · PSA · Inspection</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('st6')" style="border-color:var(--green);background:var(--sbg)"><div class="fnum" style="color:var(--green)">06</div><div class="flbl">Closed Won ★</div><div class="fsub">→ Rehab אוטומטי</div></div></div>
+    </div>
+  </div>
+  <div id="st1" class="ep"><div class="et">ליד נכנס</div><div class="eb">ממקורות: הולסיילר, Zillow, Bot אוטומטי, או Finder מהצוות. strategy_selected נשמר מהרגע הראשון. כל ליד עם timestamp, מקור, ואחראי מהצוות.</div></div>
+  <div id="st2" class="ep"><div class="et">Lead In — לב המערכת</div><div class="eb">מזין מחיר, ARV, שיפוץ, שכירות → מחשבון מחשב NOI, CF, DSCR, Liquidity בזמן אמת. AI מנתח: "גבולי — הורד $8K ל-$200 CF". 60 שניות להחלטה. Autosave.</div></div>
+  <div id="st3" class="ep"><div class="et">Pass Deal — שלב קריטי</div><div class="eb">Pass → Closed Lost עם סיבה. AI מנתח ומתזמן follow-up: "מחיר גבוה" → חוזר ב-90 יום. הרבה עסקאות נסגרות ב-follow up שני. AI כותב את המייל למוכר.</div></div>
+  <div id="st4" class="ep"><div class="et">Negotiation</div><div class="eb">Psychology Hub עם טקטיקות משא ומתן. AI מציע הצעות נגד. strategy_selected מוצג בכל טאב כרצועת סיכום: "BRRRR | CF: $417 | DSCR: 1.77 | Equity: $40K".</div></div>
+  <div id="st5" class="ep"><div class="et">Under Contract</div><div class="eb">Deadlines (EMD, Inspection, Closing). Checklist אינטראקטיבי. PSA AI Scanner. Inspection AI מחשב שיפוץ ריאלי ומשווה להצעת ההולסיילר.</div></div>
+  <div id="st6" class="ep"><div class="et">Closed Won → אוטומציה מלאה</div><div class="eb">ברגע שמסומן Closed Won — המערכת אוטומטית יוצרת פרויקט Rehab SOW חדש עם כל נתוני הנכס. הקבלן מקבל Magic Link. אפס כפילות נתונים.</div></div>
+
+  <div class="sec-label" style="color:var(--orange);margin-top:14px">ב — Rehab SOW (אוטומטי מ-Closed Won)</div>
+  <div class="flow-wrap">
+    <div class="flow-row">
+      <div class="fstep"><div class="fbox" onclick="tog('r1')" style="border-color:var(--orange);background:#FFF7F0"><div class="fnum" style="color:var(--orange)">01</div><div class="flbl">SOW נוצר</div><div class="fsub">Magic Link לקבלן</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('r2')" style="border-color:var(--orange)"><div class="fnum" style="color:var(--orange)">02</div><div class="flbl">Milestones</div><div class="fsub">שלבים + תשלומים</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('r3')" style="border-color:var(--orange)"><div class="fnum" style="color:var(--orange)">03</div><div class="flbl">Progress</div><div class="fsub">תמונות + OCR</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('r4')" style="border-color:var(--orange)"><div class="fnum" style="color:var(--orange)">04</div><div class="flbl">AI בקרה</div><div class="fsub">חריגות + התראות</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('r5')" style="border-color:var(--green);background:var(--sbg)"><div class="fnum" style="color:var(--green)">05</div><div class="flbl">גמר ★</div><div class="fsub">→ Tenant אוטומטי</div></div></div>
+    </div>
+  </div>
+  <div id="r1" class="ep"><div class="et">SOW אוטומטי</div><div class="eb">כל נתוני הנכס מהדיל עוברים. הקבלן מקבל Magic Link — ניגש בלי הרשמה. רואה רק הפרויקט שלו (RLS). תשלום נפתח רק אחרי אישור.</div></div>
+  <div id="r2" class="ep"><div class="et">Milestones וניהול תשלומים</div><div class="eb">כל שלב עם תאריך יעד, סכום, צ'קליסט. Lien Waiver אוטומטי. תשלום נפתח רק אחרי אישור המשקיע. הגנה מלאה מחריגות.</div></div>
+  <div id="r3" class="ep"><div class="et">Progress Tracking</div><div class="eb">קבלן מעלה תמונות לפי milestone. OCR סורק קבלות → חשבונאות אוטומטית. Dashboard: תקציב vs בפועל. גרף חריגות בזמן אמת.</div></div>
+  <div id="r4" class="ep"><div class="et">AI בקרת שיפוץ</div><div class="eb">AI מנתח: "פרויקט חרג ב-18% — סיבות שכיחות: שינויי scope, חומרים". מתריע לפני שהבעיה גדלה. ציון קבלן מצטבר לאורך פרויקטים.</div></div>
+  <div id="r5" class="ep"><div class="et">גמר שיפוץ → Tenant אוטומטי</div><div class="eb">שיפוץ הסתיים → המערכת יוצרת נכס ב-Tenant Management עם כל הפרטים. מוכן לחיפוש דיירים. אפס כפילות.</div></div>
+
+  <div class="sec-label" style="color:var(--purple);margin-top:14px">ג — Tenant Management (אוטומטי מ-Rehab)</div>
+  <div class="flow-wrap">
+    <div class="flow-row">
+      <div class="fstep"><div class="fbox" onclick="tog('t1')" style="border-color:var(--purple);background:var(--pbg)"><div class="fnum" style="color:var(--purple)">01</div><div class="flbl">נכס מוכן</div><div class="fsub">פרסום וניהול</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('t2')" style="border-color:var(--purple)"><div class="fnum" style="color:var(--purple)">02</div><div class="flbl">דייר נכנס</div><div class="fsub">חוזה + פיקדון</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('t3')" style="border-color:var(--purple)"><div class="fnum" style="color:var(--purple)">03</div><div class="flbl">קריאות שירות</div><div class="fsub">AI תיעדוף</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('t4')" style="border-color:var(--red)"><div class="fnum" style="color:var(--red)">04</div><div class="flbl">AI ניטור</div><div class="fsub">דיירים בעיתיים</div></div></div>
+      <div class="arr">→</div>
+      <div class="fstep"><div class="fbox" onclick="tog('t5')" style="border-color:var(--purple)"><div class="fnum" style="color:var(--purple)">05</div><div class="flbl">Inspection</div><div class="fsub">מעקב תקופתי</div></div></div>
+    </div>
+  </div>
+  <div id="t1" class="ep"><div class="et">נכס מוכן לדיירים</div><div class="eb">Dashboard כל הנכסים: מצב, שיפוץ אחרון, Inspection הבא, תאריך חוזה, קריאות פתוחות. צבע לפי מצב.</div></div>
+  <div id="t2" class="ep"><div class="et">דייר נכנס</div><div class="eb">חוזה דיגיטלי, פיקדון, תשלום שכירות אוטומטי. AI סורק רקע דייר מהיסטוריה של נכסים אחרים במערכת.</div></div>
+  <div id="t3" class="ep"><div class="et">קריאות שירות</div><div class="eb">דייר פותח קריאה מהאפליקציה. AI מסווג: "דחוף — נזילה" vs "לא דחוף — נורה שרופה". AI מנסח תשובות אוטומטיות לקריאות שכיחות.</div></div>
+  <div id="t4" class="ep"><div class="et">AI זיהוי דיירים בעיתיים</div><div class="eb">AI עוקב: תשלומים מאוחרים, קריאות תכופות, תלונות שכנים. ציון דייר מצטבר. "דייר X — 3 תשלומים מאוחרים + 2 תלונות — סיכון גבוה. פעל עכשיו." לפני שהבעיה מתפתחת.</div></div>
+  <div id="t5" class="ep"><div class="et">Inspection תקופתי</div><div class="eb">תזכורות אוטומטיות: 6 חודשים, שנה. Inspector מעלה דוח → AI מנתח → מחשב עלויות תחזוקה עתידיות → מוסיף לתחזית הפיננסית.</div></div>
+</div>
+
+<!-- 4 · ארכיטקטורה -->
+<div class="slide" id="s4">
+  <div class="stag" id="s4-tag" id="s4-tag">04 · ארכיטקטורה</div>
+  <div class="stitle">Tech Stack</div>
+  <div class="ssub">לחץ על כל שכבה לפירוט</div>
+  <div class="alayer" style="background:var(--ibg);border-color:var(--ibdr)" onclick="tog('a1')">
+    <div class="atitle" style="color:var(--itxt)">Frontend</div>
+    <div class="achips" style="color:var(--itxt)">
+      <span class="achip" style="border-color:rgba(59,130,246,0.3)">React 18 + TypeScript</span>
+      <span class="achip" style="border-color:rgba(59,130,246,0.3)">Tailwind CSS</span>
+      <span class="achip" style="border-color:rgba(59,130,246,0.3)">Vite</span>
+      <span class="achip" style="border-color:rgba(59,130,246,0.3)">React Router v6</span>
+      <span class="achip" style="border-color:rgba(59,130,246,0.3)">SPA מלא · אפס Dialog</span>
+    </div>
+    <div class="ep" id="a1"><div class="eb">Routes: / · /pipeline · /deal/:id · /rehab-sow · /rent-roll · /team. כל דיל נפתח כדף מלא עם URL ייחודי. npx tsc --noEmit ✅ אפס שגיאות TypeScript.</div></div>
+  </div>
+  <div class="alayer" style="background:var(--pbg);border-color:var(--pbdr)" onclick="tog('a2')">
+    <div class="atitle" style="color:var(--ptxt)">Hooks Layer</div>
+    <div class="achips" style="color:var(--ptxt)">
+      <span class="achip" style="border-color:rgba(124,58,237,0.3)">usePlan (tier gating)</span>
+      <span class="achip" style="border-color:rgba(124,58,237,0.3)">useLeadInCalculator</span>
+      <span class="achip" style="border-color:rgba(124,58,237,0.3)">useDeals</span>
+      <span class="achip" style="border-color:rgba(124,58,237,0.3)">useDealAI</span>
+      <span class="achip" style="border-color:rgba(124,58,237,0.3)">useTeamMembers</span>
+    </div>
+    <div class="ep" id="a2"><div class="eb">usePlan = מקור האמת לכל הרשאה. can(feature) קרוא בכל קומפוננטה. useLeadInCalculator מחזיק כל הלוגיקה הפיננסית עם autosave 1.5s debounce. TypeScript מלא.</div></div>
+  </div>
+  <div class="alayer" style="background:var(--sbg);border-color:var(--sbdr)" onclick="tog('a3')">
+    <div class="atitle" style="color:var(--stxt)">Supabase</div>
+    <div class="achips" style="color:var(--stxt)">
+      <span class="achip" style="border-color:rgba(29,158,117,0.3)">PostgreSQL</span>
+      <span class="achip" style="border-color:rgba(29,158,117,0.3)">Auth + RLS</span>
+      <span class="achip" style="border-color:rgba(29,158,117,0.3)">master_pipeline</span>
+      <span class="achip" style="border-color:rgba(29,158,117,0.3)">3 migrations deployed</span>
+      <span class="achip" style="border-color:rgba(29,158,117,0.3)">strategy_selected · section_last_visited</span>
+    </div>
+    <div class="ep" id="a3"><div class="eb">Row Level Security — כל חברה רואה רק את שלה. 4 רמות הרשאה: owner, admin, va, finder. strategy_selected עובר עם הדיל לכל טאב. 3 migrations deployed בפרודקשן.</div></div>
+  </div>
+  <div class="alayer" style="background:var(--wbg);border-color:var(--wbdr)" onclick="tog('a4')">
+    <div class="atitle" style="color:var(--wtxt)">Claude API + i18next</div>
+    <div class="achips" style="color:var(--wtxt)">
+      <span class="achip" style="border-color:rgba(234,180,75,0.4)">AI Agents</span>
+      <span class="achip" style="border-color:rgba(234,180,75,0.4)">PSA Scanner</span>
+      <span class="achip" style="border-color:rgba(234,180,75,0.4)">Inspection AI</span>
+      <span class="achip" style="border-color:rgba(234,180,75,0.4)">עברית / English / Español / Português</span>
+    </div>
+    <div class="ep" id="a4"><div class="eb">לא prompt גנרי — שכבת AI עם context management מלא. כל agent מקבל נתוני הדיל המלאים. i18next עם language switcher. 4 שפות: עברית, אנגלית, ספרדית, פורטוגזית.</div></div>
+  </div>
+</div>
+
+<!-- 5 · Lead In -->
+<div class="slide" id="s5">
+  <div class="stag" id="s5-tag" id="s5-tag">05 · Lead In</div>
+  <div class="stitle">Quick Analyzer — לב המערכת</div>
+  <div class="ssub">מוקאפ אינטראקטיבי · לחץ על כל element</div>
+  <div class="mock">
+    <div class="msb">
+      <div class="sbsec">Strategy</div>
+      <div class="sbitem on" onclick="tog('sr1')">BRRRR</div>
+      <div class="sbitem">Flip</div>
+      <div class="sbitem">Seller Finance</div>
+      <div class="sbitem">Sub2</div>
+      <div class="sbsec">Section</div>
+      <div class="sbitem on">Overview</div>
+      <div class="sbitem">Loan <span class="lk">Pro</span></div>
+      <div class="sbitem">Fees <span class="lk">Pro</span></div>
+      <div class="sbitem">Liquidity <span class="lk">Pro</span></div>
+      <div class="sbitem">AI Advisor <span class="lk">Pro</span></div>
+    </div>
+    <div class="mmain">
+      <div style="font-size:9px;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px">OVERVIEW — BRRRR</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
+        <div><div style="font-size:10px;color:var(--gray);margin-bottom:3px">מחיר קנייה</div><div style="background:var(--off);border-radius:7px;padding:5px 8px;font-size:12px;font-family:monospace;border:1px solid var(--grayL)">$120,000</div></div>
+        <div><div style="font-size:10px;color:var(--gray);margin-bottom:3px">ARV <span style="color:var(--teal);font-size:9px">לאמת בנפרד</span></div><div style="background:var(--off);border-radius:7px;padding:5px 8px;font-size:12px;font-family:monospace;border:1px solid var(--grayL)">$220,000</div></div>
+        <div><div style="font-size:10px;color:var(--gray);margin-bottom:3px">שיפוץ</div><div style="background:var(--off);border-radius:7px;padding:5px 8px;font-size:12px;font-family:monospace;border:1px solid var(--grayL)">$30,000</div></div>
+        <div><div style="font-size:10px;color:var(--gray);margin-bottom:3px">שכירות/mo</div><div style="background:var(--off);border-radius:7px;padding:5px 8px;font-size:12px;font-family:monospace;border:1px solid var(--grayL)">$1,600</div></div>
+      </div>
+      <div style="height:5px;background:var(--grayL);border-radius:3px;overflow:hidden;display:flex;margin-bottom:4px"><div style="width:55%;background:var(--blue)"></div><div style="width:14%;background:var(--gold)"></div><div style="width:31%;background:var(--teal)"></div></div>
+      <div style="display:flex;gap:8px;font-size:9.5px;color:var(--gray);margin-bottom:10px">
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:2px;background:var(--blue);display:inline-block"></span>Purchase 55%</span>
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:2px;background:var(--gold);display:inline-block"></span>Rehab 14%</span>
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:2px;background:var(--teal);display:inline-block"></span>Spread 31%</span>
+      </div>
+      <div style="background:var(--sbg);border:1px solid var(--sbdr);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--stxt);font-weight:700">עסקה עוברת | CF: $417/mo | DSCR: 1.77 | Liquidity: $44,500</div>
+    </div>
+    <div class="msum">
+      <div style="font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px">Summary</div>
+      <div class="mrow"><span class="mlbl">מחיר קנייה</span><span class="mval">$120K</span></div>
+      <div class="mrow"><span class="mlbl">שיפוץ</span><span class="mval">$30K</span></div>
+      <div class="mrow"><span class="mlbl">הון תקוע</span><span class="mval">$39.5K</span></div>
+      <div class="mrow"><span class="mlbl">Cash Flow</span><span class="mval" style="color:var(--green)">+$417</span></div>
+      <div class="mrow"><span class="mlbl">DSCR</span><span class="mval" style="color:var(--green)">1.77</span></div>
+      <div class="mrow"><span class="mlbl">משיכת Refi</span><span class="mval" style="color:var(--blue)">$80.5K</span></div>
+      <div style="margin-top:8px;background:var(--sbg);border:1px solid var(--sbdr);border-radius:7px;padding:8px;text-align:center;font-size:11px;color:var(--stxt);font-weight:700">עסקה עוברת</div>
+    </div>
+  </div>
+  <div id="sr1" class="ep"><div class="et">למה BRRRR הוא האסטרטגיה המרכזית</div><div class="eb">Buy, Rehab, Rent, Refinance, Repeat. קונה, משפץ, משכיר, ריפייננס ומושך הכסף בחזרה לעסקה הבאה. "משיכת Refi" תמיד גלוי ב-Summary. המחשבון מחשב בדיוק כמה חוזר.</div></div>
+  <div class="g2" style="margin-top:12px">
+    <div class="card" onclick="tog('li1')"><div class="ctitle">Reverse Calculator</div><div class="cbody">מה המחיר המקסימלי ל-$200 CF? מחשב אוטומטית ומציג את הפער</div><div class="ep" id="li1"><div class="eb">"מחיר מקסימלי: $100,122. הזנת $120,000 — גבוה ב-$19,878". כלי מרכזי במשא ומתן עם הולסיילרים.</div></div></div>
+    <div class="card" onclick="tog('li2')"><div class="ctitle">Plan Gating</div><div class="cbody">Free = Overview בלבד · Loan/Fees/Liquidity/AI נעולים ל-Pro</div><div class="ep" id="li2"><div class="eb">Free users רואים Overview בלבד. לחיצה על Loan → PlanGate מוצג עם הסבר מה מפספסים. כל פיצ'ר מוגן ב-usePlan + can() hook.</div></div></div>
+  </div>
+</div>
+
+<!-- 6 · Rehab -->
+<div class="slide" id="s6">
+  <div class="stag" id="s6-tag" id="s6-tag">06 · Rehab SOW</div>
+  <div class="stitle">עולם השיפוצים — מורכב כמו שנדמה</div>
+  <div class="ssub">מערכת CRM שלמה לניהול שיפוצים · לחץ על כל מודול</div>
+  <div class="ibox">נפתח אוטומטית ב-Closed Won · הקבלן מקבל Magic Link ללא הרשמה · RLS נפרד</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card" onclick="tog('re1')"><div class="acc" style="background:var(--orange)"></div><div class="ctitle">SOW Creation אוטומטית</div><div class="cbody">כל נתוני הדיל עוברים · Magic Link לקבלן · אפס הרשמה · RLS נפרד</div><div class="ep" id="re1"><div class="eb">Closed Won → SOW נוצר אוטומטית עם: כתובת, ARV, תקציב שיפוץ מהמחשבון. הקבלן מקבל Magic Link — פותח דפדפן ומעדכן בלי הרשמה. רואה רק הפרויקט שלו.</div></div></div>
+    <div class="card" onclick="tog('re2')"><div class="acc" style="background:var(--orange)"></div><div class="ctitle">Milestones וניהול תשלומים</div><div class="cbody">שלבים + תאריכים · Lien Waiver · תשלום מותנה באישור · הגנה מלאה</div><div class="ep" id="re2"><div class="eb">כל milestone: תאריך יעד, סכום, צ'קליסט, Lien Waiver אוטומטי. תשלום נפתח רק אחרי אישור המשקיע. קבלן לא יכול לקדם תשלום לפני ביצוע.</div></div></div>
+    <div class="card" onclick="tog('re3')"><div class="acc" style="background:var(--orange)"></div><div class="ctitle">Progress Tracking</div><div class="cbody">תמונות לפי milestone · OCR קבלות → חשבונאות · תקציב vs בפועל</div><div class="ep" id="re3"><div class="eb">קבלן מעלה תמונות. OCR סורק קבלות אוטומטית → חשבונאות. Dashboard: תקציב vs בפועל בזמן אמת. גרף חריגות. היסטוריה מלאה.</div></div></div>
+    <div class="card" onclick="tog('re4')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">AI בקרת שיפוץ</div><div class="cbody">מנתח חריגות תקציב · מתריע לפני הבעיה · ציון קבלן מצטבר</div><div class="ep" id="re4"><div class="eb">AI מנתח: "חרג ב-18% — סיבות שכיחות: שינויי scope". מתריע מוקדם. ציון קבלן מצטבר לאורך פרויקטים — יודע לזהות קבלן שמתמהמה.</div></div></div>
+  </div>
+  <div class="wbox">מורכבות טכנית: Multi-party access עם RLS שונה (משקיע / קבלן / VA). OCR integration. תשלומים מותנים ב-approval flows. אין כלי בשוק שמחבר Deal Pipeline + Rehab SOW + Tenant בפלטפורמה אחת.</div>
+</div>
+
+<!-- 7 · Tenant -->
+<div class="slide" id="s7">
+  <div class="stag" id="s7-tag" id="s7-tag">07 · Tenant Management</div>
+  <div class="stitle">כמו TurboTenant — עם AI שמגן על המשקיע</div>
+  <div class="ssub">TurboTenant: 900K+ משכירים, $12/mo · אנחנו: TurboTenant + Deal Pipeline + AI · לחץ על כל מודול</div>
+  <div class="ibox">נפתח אוטומטית בסיום שיפוץ · הנכס עובר עם כל הנתונים · אין כפילות</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card" onclick="tog('tn1')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">Property Dashboard</div><div class="cbody">כל הנכסים · מצב כל נכס · שיפוץ אחרון · Inspection הבא · קריאות פתוחות</div><div class="ep" id="tn1"><div class="eb">תצוגה מרכזית. כל נכס: דייר נוכחי, שכירות, תאריך חוזה, מצב תשלום, קריאות פתוחות, Inspection הבא. צבע לפי מצב: ירוק/צהוב/אדום.</div></div></div>
+    <div class="card" onclick="tog('tn2')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">קריאות שירות</div><div class="cbody">דייר פותח מאפליקציה · AI מסווג דחיפות · ניתוב אוטומטי לאיש מקצוע</div><div class="ep" id="tn2"><div class="eb">דייר פותח קריאה. AI מסווג: "דחוף — נזילה" vs "לא דחוף — נורה שרופה". AI מנסח תשובות אוטומטיות לקריאות שכיחות. ניתוב אוטומטי לאיש מקצוע רלוונטי.</div></div></div>
+    <div class="card" onclick="tog('tn3')"><div class="acc" style="background:var(--red)"></div><div class="ctitle">AI זיהוי דיירים בעיתיים</div><div class="cbody">מנטר דפוסים · התראות מוקדמות · ציון דייר מצטבר · הגנה על המשקיע</div><div class="ep" id="tn3"><div class="et">כיצד AI מגן</div><div class="eb">AI עוקב: תשלומים מאוחרים, קריאות שירות תכופות, תלונות שכנים, חריגות מהחוזה. ציון דייר. "דייר X — 3 תשלומים מאוחרים + 2 תלונות — סיכון גבוה. פעל עכשיו." — לפני שמתפתחת בעיה.</div></div></div>
+    <div class="card" onclick="tog('tn4')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">Inspection תקופתי</div><div class="cbody">תזכורות אוטומטיות · Inspector מעלה דוח · AI מחשב תחזוקה עתידית</div><div class="ep" id="tn4"><div class="eb">תזכורות: 6 חודשים, שנה. Inspector מעלה דוח → AI מנתח → עלויות תחזוקה עתידיות → מוסיף לתחזית הפיננסית ול-BRRRR הבא.</div></div></div>
+  </div>
+  <div class="card" onclick="tog('tn5')"><div class="acc" style="background:var(--green)"></div><div class="ctitle">Rent Roll ותזרים פורטפוליו</div><div class="cbody">כל ההכנסות · NOI מצרפי · Vacancy Rate · תחזית · בסיס ל-REIT עתידי</div><div class="ep" id="tn5"><div class="eb">Dashboard פיננסי: כל השכירויות, NOI כולל, Vacancy Rate, תחזית הכנסות. בסיס ל-REIT: Weighted Average Cap Rate, IRR פורטפוליו, Investor Reporting.</div></div></div>
+</div>
+
+<!-- 8 · AI Layer -->
+<div class="slide" id="s8">
+  <div class="stag" id="s8-tag" id="s8-tag">08 · שכבת AI</div>
+  <div class="stitle">4 שכבות שבונות את עצמן</div>
+  <div class="ssub">לחץ על כל שכבה לפירוט · AI פועל בכל 3 המערכות</div>
+  <div class="ai-grid">
+    <div class="aicard" style="background:var(--sbg);border-color:var(--sbdr)" onclick="tog('ai1')">
+      <div class="aitag" style="color:var(--stxt)">היום — עובד</div>
+      <div class="aititle" style="color:var(--stxt)">AI Analyzer</div>
+      <div class="aibody" style="color:var(--stxt)">ניתוח עסקה אוטומטי · המלצות בדולרים · אלטרנטיבות אסטרטגיה · Rehab בקרה · Tenant ניטור</div>
+      <div class="ep" id="ai1" style="background:rgba(255,255,255,0.6)"><div class="eb" style="color:var(--stxt)">Deal: "CF מתחת ל-$200 — הורד $8,200 או העלה שכירות $137/mo". "נסה Seller Finance — תשלום יורד $430/mo". Rehab: "חריגה 18% — סיבות שכיחות". Tenant: "דייר X — סיכון גבוה — פעל עכשיו". אוטומטי — לא כפתור.</div></div>
+    </div>
+    <div class="aicard" style="background:var(--ibg);border-color:var(--ibdr)" onclick="tog('ai2')">
+      <div class="aitag" style="color:var(--itxt)">Q2 2026</div>
+      <div class="aititle" style="color:var(--itxt)">AI Agents</div>
+      <div class="aibody" style="color:var(--itxt)">PSA Scanner · Inspection Analyzer · Negotiation Coach · דוחות דיירים אוטומטיים</div>
+      <div class="ep" id="ai2" style="background:rgba(255,255,255,0.6)"><div class="eb" style="color:var(--itxt)">PSA: מזהה contingencies חסרות, deadlines, סעיפים בעייתיים. Inspection: מחשב עלות שיפוץ ריאלית ומשווה להצעה. Tenant: מנתח דוח Inspection ומחשב תחזוקה עתידית.</div></div>
+    </div>
+    <div class="aicard" style="background:var(--wbg);border-color:var(--wbdr)" onclick="tog('ai3')">
+      <div class="aitag" style="color:var(--wtxt)">Q3 2026</div>
+      <div class="aititle" style="color:var(--wtxt)">Buy Box Bot</div>
+      <div class="aibody" style="color:var(--wtxt)">סריקת Zillow/MLS/Wholesaler 24/7 · התאמה → מחשבון → Lead In אוטומטי · push notification</div>
+      <div class="ep" id="ai3" style="background:rgba(255,255,255,0.6)"><div class="eb" style="color:var(--wtxt)">המשתמש מגדיר Buy Box. הבוט סורק 24/7. מצא התאמה → מריץ מחשבון → עובר? → push + Lead In מוכן. המשתמש מתעורר לעסקה שכבר נותחה.</div></div>
+    </div>
+    <div class="aicard" style="background:var(--pbg);border-color:var(--pbdr)" onclick="tog('ai4')">
+      <div class="aitag" style="color:var(--ptxt)">Q4 2026</div>
+      <div class="aititle" style="color:var(--ptxt)">Deal Closer</div>
+      <div class="aibody" style="color:var(--ptxt)">Follow-ups חכמים · תקשורת מוכרים · Drip Campaigns · ניהול דיירים אוטומטי</div>
+      <div class="ep" id="ai4" style="background:rgba(255,255,255,0.6)"><div class="eb" style="color:var(--ptxt)">"מחיר גבוה" → חוזר ב-90 יום. מנסח מיילים למוכרים. Tenant: מנהל תקשורת עם דיירים, Drip campaigns. כל מה שחוזר על עצמו — AI עושה.</div></div>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--grayL);color:var(--gray)">5</div>
+      <div class="tlcnt">
+        <div class="tlph">2027 · Platform Effect</div>
+        <div class="tltitle" onclick="tog('ai5')">Predictive Intelligence</div>
+        <div class="tlitems">AI שלומד מנתוני כל המשתמשים · ניבוי שוק · המלצות פורטפוליו</div>
+        <div class="ep" id="ai5"><div class="eb">"נכסים עם DSCR מתחת ל-1.1 נמכרים ב-12% הפסד בממוצע לאחר 18 חודשים". "דיירים עם 2+ קריאות בחודש 1 עוזבים ב-60% מהמקרים". Intelligence שמבוסס על נתוני הפלטפורמה = moat שאי אפשר להעתיק.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sbox">כל שכבת AI לומדת מהנתונים ומשפרת דיוק לאורך זמן — ה-Platform Effect שיוצר חפיר תחרותי</div>
+</div>
+
+<!-- 9 · צוות ואקווזישנים -->
+<div class="slide" id="s9">
+  <div class="stag" id="s9-tag" id="s9-tag">09 · צוות ואקווזישנים</div>
+  <div class="stitle">ניהול אופרציה מלאה</div>
+  <div class="ssub">Max tier · VA + Finders + Bots במערכת · לחץ על כל מודול</div>
+  <div class="ibox">Max tier: הצוות חי בתוך המערכת — VA, Finders, Bots — עם הרשאות RLS נפרדות לכל תפקיד</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card" onclick="tog('tm1')">
+      <div class="acc" style="background:var(--blue)"></div>
+      <div class="ctitle">ניהול צוות</div>
+      <div class="cbody">VA, Finders, שותפים — כל אחד עם הרשאות RLS מדויקות. אין גישה לנתונים שלא רלוונטיים.</div>
+      <div class="ep" id="tm1"><div class="et">איך זה עובד</div><div class="eb">VA רואה רק דילים שהוקצו לו. Finder מוסיף ליד אבל לא רואה פיננסים. שותף רואה הכל. Owner שולט בכל ההרשאות. Audit Trail לכל פעולה.</div></div>
+    </div>
+    <div class="card" onclick="tog('tm2')">
+      <div class="acc" style="background:var(--blue)"></div>
+      <div class="ctitle">Bots אקווזישנים</div>
+      <div class="cbody">Bots שמחפשים עסקאות לפי Buy Box → מציפים ישירות לפייפליין של המשקיע</div>
+      <div class="ep" id="tm2"><div class="et">כיצד Bots עובדים</div><div class="eb">כל Bot מוגדר עם Buy Box ייעודי (עיר, מחיר, אסטרטגיה, CF מינימלי). מוצא עסקה → מריץ מחשבון → עובר? → נכנס לפייפליין אוטומטית. המשקיע בוחן רק עסקאות שעברו פרה-סקרינינג.</div></div>
+    </div>
+  </div>
+
+  <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:8px">טאב Acquisitions — תצוגה מרכזית של כל הליידים מהצוות</div>
+  <div class="acq-box">
+    <div class="acq-header">
+      <div style="font-size:13px;font-weight:600;color:var(--navy)">Acquisitions Hub</div>
+      <div class="acq-badge">Max tier · עתידי</div>
+      <div style="font-size:12px;color:var(--gray);margin-right:auto">32 ליידים פעילים · 3 Finders · 2 Bots</div>
+    </div>
+    <div class="acq-grid">
+      <div class="acq-card">
+        <div class="acq-addr">123 Oak Street, Tampa FL</div>
+        <div class="acq-meta">מחיר: $145K · ARV: $210K · Finder: David</div>
+        <div class="acq-badge2" style="background:var(--tealLight);color:var(--teal)">BRRRR · CF $320/mo</div>
+      </div>
+      <div class="acq-card">
+        <div class="acq-addr">456 Pine Ave, Orlando FL</div>
+        <div class="acq-meta">מחיר: $89K · ARV: $140K · Bot: Buy Box #2</div>
+        <div class="acq-badge2" style="background:var(--wbg);color:var(--wtxt)">Flip · ROI 22%</div>
+      </div>
+      <div class="acq-card">
+        <div class="acq-addr">789 Maple Dr, Jacksonville FL</div>
+        <div class="acq-meta">מחיר: $112K · ARV: $165K · Finder: Sarah</div>
+        <div class="acq-badge2" style="background:var(--dbg);color:var(--dtxt)">ממתין לניתוח</div>
+      </div>
+    </div>
+  </div>
+  <div class="wbox" style="margin-top:12px">טאב Acquisitions מתוכנן ל-Max tier — ייבנה ב-Q3 2026 כחלק מ-AI Layer. כל ליד שנכנס דרך Finder או Bot מופיע כאן עם סטטוס, מקור, ותוצאת מחשבון ראשוני.</div>
+</div>
+
+<!-- 10 · שוק -->
+<div class="slide" id="s10">
+  <div class="stag" id="s10-tag" id="s10-tag">10 · שוק ותחרות</div>
+  <div class="stitle">הזדמנות שוק</div>
+  <div class="ssub">נתונים מאומתים · לחץ על נתון לפירוט</div>
+  <div class="sgrid">
+    <div class="scard" onclick="tog('m1')"><div class="snum" style="color:var(--teal)">$2.3B</div><div class="slbl">Real Estate Tech Market</div><div class="ep" id="m1"><div class="eb">שוק PropTech גדל ב-15% בשנה. הנישה investor-focused + AI עדיין פתוחה. אף שחקן לא מחבר Deal Pipeline + Rehab + Tenant בפלטפורמה אחת עם AI.</div></div></div>
+    <div class="scard" onclick="tog('m2')"><div class="snum" style="color:var(--blue)">2M+</div><div class="slbl">משקיעים פעילים בארה"ב</div><div class="ep" id="m2"><div class="eb">~500K משקיעים שעושים 2+ עסקאות בשנה. Pro @ $49/mo = $294M TAM. בנוסף: שוק לטינו (ספרדית) = עוד מיליונים שאף כלי מקצועי לא מכוון אליהם בשפתם.</div></div></div>
+    <div class="scard" onclick="tog('m3')"><div class="snum" style="color:var(--gold)">$49/mo</div><div class="slbl">ARPU יעד — Pro tier</div><div class="ep" id="m3"><div class="eb">DealCheck Pro = $20/mo (350K+ users). TurboTenant Premium = $12/mo (900K+ users). שניהם יחד + AI = פחות מ-$49. אנחנו נותנים יותר במחיר אחד.</div></div></div>
+  </div>
+  <table class="ctable">
+    <thead>
+      <tr>
+        <th style="text-align:right">מתחרה</th>
+        <th>Deal CRM</th>
+        <th>מחשבון SF/Sub2</th>
+        <th>Rehab SOW</th>
+        <th>Tenant Mgmt</th>
+        <th>AI Agent</th>
+        <th>מחיר/mo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--gray)">DealCheck</td>
+        <td class="cx">לא</td>
+        <td class="cm">חלקי</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td style="text-align:center;color:var(--gray)">$20</td>
+      </tr>
+      <tr>
+        <td style="color:var(--gray)">TurboTenant</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="ck">כן</td>
+        <td class="cx">לא</td>
+        <td style="text-align:center;color:var(--gray)">$12</td>
+      </tr>
+      <tr>
+        <td style="color:var(--gray)">Monday.com</td>
+        <td class="ck">כן</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td style="text-align:center;color:var(--gray)">$12/user</td>
+      </tr>
+      <tr>
+        <td style="color:var(--gray)">Buildium</td>
+        <td class="cx">לא</td>
+        <td class="cx">לא</td>
+        <td class="cm">חלקי</td>
+        <td class="ck">כן</td>
+        <td class="cx">לא</td>
+        <td style="text-align:center;color:var(--gray)">$58</td>
+      </tr>
+      <tr class="us">
+        <td>HASS Equity</td>
+        <td class="ck">כן</td>
+        <td class="ck">כן</td>
+        <td class="ck">כן</td>
+        <td class="ck">כן</td>
+        <td class="ck">כן</td>
+        <td style="text-align:center;font-weight:700">$49</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="font-size:11px;color:var(--gray);margin-top:8px;text-align:center">מקורות: DealCheck.io pricing · TurboTenant.com pricing · Capterra 2025-2026</div>
+</div>
+
+<!-- 11 · טיירים -->
+<div class="slide" id="s11">
+  <div class="stag" id="s11-tag" id="s11-tag">11 · מבנה מנויים</div>
+  <div class="stitle">Free → Pro → Max</div>
+  <div class="ssub">לחץ על tier לפירוט</div>
+  <div class="tgrid">
+    <div class="tier" onclick="tog('t1')">
+      <div style="font-size:10px;color:var(--gray);margin-bottom:4px">Starter</div>
+      <div class="tname" style="color:var(--gray)">Free</div>
+      <div class="tprice" style="color:var(--gray)">$0</div>
+      <div class="titem">3 דילים פעילים</div>
+      <div class="titem">BRRRR + Flip בלבד</div>
+      <div class="titem">Pipeline ויזואלי</div>
+      <div class="titem" style="opacity:.4">SF / Sub2 — Pro</div>
+      <div class="titem" style="opacity:.4">Rehab SOW — Pro</div>
+      <div class="titem" style="opacity:.4">AI Advisor — Pro</div>
+      <div class="ep" id="t1"><div class="eb">Free tier לסינון — מנסה, מבין, משדרג. PlanGate אלגנטי מציג בדיוק מה מפספסים. Free users רואים ערך מיידי ורוצים יותר.</div></div>
+    </div>
+    <div class="tier ft" onclick="tog('t2')">
+      <div class="tbadge">Most Popular</div>
+      <div class="tname" style="color:var(--teal)">Pro</div>
+      <div class="tprice" style="color:var(--teal)">$49/mo</div>
+      <div class="titem">25 דילים פעילים</div>
+      <div class="titem">כל 4 מחשבונים — מלא</div>
+      <div class="titem">Rehab SOW מלא</div>
+      <div class="titem">AI Advisor — 100/mo</div>
+      <div class="titem">PDF Reports</div>
+      <div class="titem">צוות עד 3</div>
+      <div class="ep" id="t2"><div class="eb">Sweet spot. 5+ עסקאות בשנה = $49 ללא מחשבה. שעתיים חסוכות בשבוע + AI שמונע טעות אחת = ROI x100 על המנוי. שווה פחות מDealCheck+TurboTenant ביחד.</div></div>
+    </div>
+    <div class="tier" onclick="tog('t3')">
+      <div style="font-size:10px;color:var(--gray);margin-bottom:4px">Enterprise</div>
+      <div class="tname">Max</div>
+      <div class="tprice">$149/mo</div>
+      <div class="titem">ללא הגבלת דילים</div>
+      <div class="titem">Tenant Management</div>
+      <div class="titem">AI ללא הגבלה</div>
+      <div class="titem">VA + Finders + Bots</div>
+      <div class="titem">White Label PDF</div>
+      <div class="titem">API Access + צוות ∞</div>
+      <div class="ep" id="t3"><div class="eb">חברות ניהול, קרנות, אופרטורים גדולים. 3 מוצרים + AI + צוות + Bots = $149 זה זול. iComps ARV. REIT reporting עתידי. White label = B2B channel.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 12 · רואדמאפ -->
+<div class="slide" id="s12">
+  <div class="stag" id="s12-tag" id="s12-tag">12 · רואדמאפ</div>
+  <div class="stitle">5 שלבי גדילה</div>
+  <div class="ssub">לחץ על כל שלב לפירוט</div>
+  <div class="tl">
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--sbg);color:var(--stxt)">Q2</div>
+      <div class="tlcnt">
+        <div class="tlph">Q2 2026 — בפיתוח</div>
+        <div class="tltitle" onclick="tog('r1')">Core + Launch</div>
+        <div class="tlitems">Lead In מלא · דו-לשוניות (4 שפות) · Stripe + Plan Gating · First 50 users</div>
+        <div class="ep" id="r1"><div class="eb">סיום Lead In עם 4 אסטרטגיות. i18next: עברית, אנגלית, ספרדית, פורטוגזית. Stripe + Plan Gating מלא. GTM: קהילות ישראליות בארה"ב + LinkedIn ו-YouTube לשוק הלטינו.</div></div>
+      </div>
+    </div>
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--ibg);color:var(--itxt)">Q3</div>
+      <div class="tlcnt">
+        <div class="tlph">Q3 2026</div>
+        <div class="tltitle" onclick="tog('r2')">AI Layer + Rehab Full + Acquisitions</div>
+        <div class="tlitems">Buy Box Bot · PSA/Inspection AI · Rehab SOW מלא · Magic Link · טאב Acquisitions</div>
+        <div class="ep" id="r2"><div class="eb">Buy Box Bot = viral growth מנוע — כל עסקה שמרוויחים → מספרים לחברים. Rehab SOW: Contractor Portal, Milestones, OCR. Acquisitions tab לניהול Finders ו-Bots.</div></div>
+      </div>
+    </div>
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--wbg);color:var(--wtxt)">Q4</div>
+      <div class="tlcnt">
+        <div class="tlph">Q4 2026</div>
+        <div class="tltitle" onclick="tog('r3')">Tenant + Marketplace + Deal Closer</div>
+        <div class="tlitems">Tenant Management מלא · AI דיירים · iComps ARV · Marketplace ספקים/ZIP</div>
+        <div class="ep" id="r3"><div class="eb">Tenant Management עם AI זיהוי דיירים בעיתיים. iComps = ARV אוטומטי. Marketplace: ניהול/ביטוח/מלווים לפי ZIP = הכנסה מעמלות. White label = B2B channel.</div></div>
+      </div>
+    </div>
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--pbg);color:var(--ptxt)">2027</div>
+      <div class="tlcnt">
+        <div class="tlph">2027</div>
+        <div class="tltitle" onclick="tog('r4')">REIT / Institutional</div>
+        <div class="tlitems">Portfolio IRR · Investor Reports · Predictive AI · Enterprise deals</div>
+        <div class="ep" id="r4"><div class="eb">קרנות REIT: IRR פורטפוליו, Weighted Average Cap Rate, Occupancy Rate, Investor Reporting אוטומטי. Predictive AI מנתונים. Enterprise $149/mo × 100 משתמשים.</div></div>
+      </div>
+    </div>
+    <div class="tlitem">
+      <div class="tldot" style="background:var(--grayL);color:var(--gray)">∞</div>
+      <div class="tlcnt">
+        <div class="tlph">Platform Effect</div>
+        <div class="tltitle" onclick="tog('r5')">Network Intelligence</div>
+        <div class="tlitems">AI שלומד מכל המשתמשים · Market predictions · Moat תחרותי</div>
+        <div class="ep" id="r5"><div class="eb">"נכסים עם DSCR מתחת ל-1.1 נמכרים ב-12% הפסד לאחר 18 חודשים". "דיירים עם 2+ קריאות בחודש 1 עוזבים ב-60%". Intelligence שאי אפשר להעתיק — רק לפלטפורמה עם נתונים.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 13 · REIT Partnership -->
+<div class="slide" id="s13">
+  <div class="stag" id="s13-tag" id="s13-tag" id="s13-tag">REIT Partnership · Mentor Program</div>
+  <div class="stitle" id="s13-title">A conversation, not a pitch</div>
+  <div class="ssub" id="s13-sub">Click each section · Built specifically for this meeting</div>
+  <div class="ibox" style="background:var(--pbg);border-color:var(--pbdr);color:var(--ptxt)">What you're seeing is a working product — not a mockup. The platform runs live, processes real deals, and is already deployed. This meeting is about what comes next.</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card" onclick="tog('rp1')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">Where we are today</div><div class="cbody">A full deal pipeline CRM for individual real estate investors — working, deployed, live data in production.</div><div class="hint">Click ↓</div><div class="ep" id="rp1"><div class="et">What's already live</div><div class="eb">React + TypeScript + Supabase. Full pipeline Lead In → Closed Won. BRRRR/Flip/SF/Sub2 calculator with real-time AI analysis. Rehab SOW with contractor Magic Links. Tenant management with AI tenant monitoring. Three DB migrations in production. Zero TypeScript errors.</div></div></div>
+    <div class="card" onclick="tog('rp2')"><div class="acc" style="background:var(--purple)"></div><div class="ctitle">Where we want to go</div><div class="cbody">An institutional-grade platform that serves REIT funds — from deal sourcing to LP investor reporting.</div><div class="hint">Click ↓</div><div class="ep" id="rp2"><div class="et">The institutional layer</div><div class="eb">Everything built for individual investors maps to REIT needs — at portfolio scale. Lead In → Investment Committee workflows. Rehab SOW → Ground-up development tracking. Tenant Management → Asset-level NOI reporting to LPs. The architecture already exists. What we need is the domain expertise of someone who runs this every day.</div></div></div>
+  </div>
+  <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:8px">What we've built vs. what a REIT fund needs</div>
+  <div style="background:white;border:1px solid var(--grayL);border-radius:12px;overflow:hidden;margin-bottom:12px;font-size:12px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gray);padding:9px 14px;border-bottom:1px solid var(--grayL)"><span>Function</span><span style="color:var(--green)">Individual (built)</span><span style="color:var(--purple)">REIT Fund (to build)</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px;border-bottom:1px solid var(--grayL)"><span style="font-weight:500">Deal Sourcing</span><span style="color:var(--green)">Buy Box Bot · Lead In · AI</span><span style="color:var(--purple)">OM parsing · Broker CRM · IC pipeline</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px;border-bottom:1px solid var(--grayL)"><span style="font-weight:500">Underwriting</span><span style="color:var(--green)">DSCR · CF · NOI · LTV</span><span style="color:var(--purple)">IRR · MOIC · Waterfall · Preferred return</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px;border-bottom:1px solid var(--grayL)"><span style="font-weight:500">Deal Approval</span><span style="color:var(--green)">Pass / Save</span><span style="color:var(--purple)">IC Memo · Committee vote · Audit trail</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px;border-bottom:1px solid var(--grayL)"><span style="font-weight:500">Asset Management</span><span style="color:var(--green)">Rehab SOW · Tenant AI · Rent Roll</span><span style="color:var(--purple)">NOI vs. underwritten · Lease expiry · Capex</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px"><span style="font-weight:500">Investor Reporting</span><span style="color:var(--green)">PDF reports · Summary panel</span><span style="color:var(--purple)">LP Portal · K-1s · Capital accounts · Distributions</span></div>
+  </div>
+  <div class="g3">
+    <div class="card" onclick="tog('ask1')" style="border-color:var(--pbdr)"><div class="acc" style="background:var(--purple)"></div><div class="ctitle" style="color:var(--purple)">Access</div><div class="cbody">Understand how your fund operates — workflows, pain points, what tools you use and where they fall short.</div><div class="ep" id="ask1"><div class="eb">Not asking for proprietary data. Asking to understand operations: how a deal moves from sourcing to IC approval. How your team tracks asset performance. Which reports take the most time to produce. Where people still use spreadsheets.</div></div></div>
+    <div class="card" onclick="tog('ask2')" style="border-color:var(--pbdr)"><div class="acc" style="background:var(--purple)"></div><div class="ctitle" style="color:var(--purple)">Mentorship</div><div class="cbody">Domain expertise that can't come from a textbook — real institutional workflows, real edge cases, real decisions.</div><div class="ep" id="ask2"><div class="eb">What does a good Investment Memo actually include? How do you structure LP reporting for different investor types? What does the underwriting model for ground-up development look like? What software does your team use daily and what do they hate about it?</div></div></div>
+    <div class="card" onclick="tog('ask3')" style="border-color:var(--pbdr)"><div class="acc" style="background:var(--purple)"></div><div class="ctitle" style="color:var(--purple)">What you get</div><div class="cbody">Early free access · First input on the REIT module · Potential future partnership if the product delivers value.</div><div class="ep" id="ask3"><div class="eb">You help shape the institutional layer. You get early access before anyone else. If this becomes a tool your team uses — we discuss what a meaningful partnership looks like. No obligations. No timeline pressure. Just building the right thing with the right person.</div></div></div>
+  </div>
+  <div style="margin-top:14px;background:var(--navy);border-radius:12px;padding:20px 24px;text-align:center">
+    <div style="font-size:17px;font-weight:700;color:white;margin-bottom:7px">The ask is simple</div>
+    <div style="font-size:13px;color:var(--gray);line-height:1.75">A few hours of your time. A look inside how your fund actually works.<br>In return: a platform built around what institutional investors really need — shaped by you.</div>
+  </div>
+</div>
+
+</div>
+
+<div class="ftr">
+  <button onclick="prv()">← הקודם</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+    <div class="dots" id="dots"></div>
+    <span class="ctr" id="ctr">1 / 14</span>
+  </div>
+  <button onclick="nxt()">הבא →</button>
+</div>
+
+<script>
+
+// Bilingual translations
+const TRANS = {
+  en: {
+    // Slide tags
+    's1-tag': '01 · The Problem',
+    's2-tag': '02 · The Solution',
+    's3-tag': '03 · Full Flow',
+    's4-tag': '04 · Architecture',
+    's5-tag': '05 · Lead In',
+    's6-tag': '06 · Rehab SOW',
+    's7-tag': '07 · Tenant Management',
+    's8-tag': '08 · AI Layer',
+    's9-tag': '09 · Team & Acquisitions',
+    's10-tag': '10 · Market & Competition',
+    's11-tag': '11 · Pricing Tiers',
+    's12-tag': '12 · Roadmap',
+    's13-tag': 'REIT Partnership · Mentor Program',
+    // Slide titles
+    's1-title': 'Why Are Investors Still Using Spreadsheets?',
+    's2-title': '3 Systems · One Platform',
+    's3-title': 'From Lead to Tenant',
+    's4-title': 'Tech Stack',
+    's5-title': 'Quick Analyzer — The Core',
+    's6-title': 'The Renovation World — As Complex As It Sounds',
+    's7-title': 'Like TurboTenant — With AI That Protects the Investor',
+    's8-title': '4 Layers That Build Themselves',
+    's9-title': 'Full Operations Management',
+    's10-title': 'Market Opportunity',
+    's11-title': 'Free → Pro → Max',
+    's12-title': '5 Growth Phases',
+    's13-title': 'A Conversation, Not a Pitch',
+    // Slide subs
+    's1-sub': 'Click each problem to expand',
+    's2-sub': 'Click each module to expand',
+    's3-sub': '3 connected systems · Click each step',
+    's4-sub': 'Click each layer to expand',
+    's5-sub': 'Interactive mockup · Click each element',
+    's6-sub': 'A complete CRM for renovation management · Click each module',
+    's7-sub': 'TurboTenant: 900K+ landlords, $12/mo · Us: TurboTenant + Deal Pipeline + AI',
+    's8-sub': 'Click each layer · AI runs across all 3 systems',
+    's9-sub': 'Max tier · VA + Finders + Bots in-system · Click each module',
+    's10-sub': 'Verified data · Click a figure to expand',
+    's11-sub': 'Click a tier to expand',
+    's12-sub': 'Click each phase to expand',
+    's13-sub': 'Click each section · Built specifically for this meeting',
+  },
+  he: {
+    's1-tag': '01 · הבעיה',
+    's2-tag': '02 · הפתרון',
+    's3-tag': '03 · זרימה מלאה',
+    's4-tag': '04 · ארכיטקטורה',
+    's5-tag': '05 · Lead In',
+    's6-tag': '06 · Rehab SOW',
+    's7-tag': '07 · Tenant Management',
+    's8-tag': '08 · שכבת AI',
+    's9-tag': '09 · צוות ואקווזישנים',
+    's10-tag': '10 · שוק ותחרות',
+    's11-tag': '11 · מבנה מנויים',
+    's12-tag': '12 · רואדמאפ',
+    's13-tag': 'REIT שותפות · תוכנית מנטורינג',
+    's1-title': 'למה עדיין עובדים עם אקסל?',
+    's2-title': '3 מערכות · פלטפורמה אחת',
+    's3-title': 'ממשתמש לדייר',
+    's4-title': 'Tech Stack',
+    's5-title': 'Quick Analyzer — לב המערכת',
+    's6-title': 'עולם השיפוצים — מורכב כמו שנדמה',
+    's7-title': 'כמו TurboTenant — עם AI שמגן על המשקיע',
+    's8-title': '4 שכבות שבונות את עצמן',
+    's9-title': 'ניהול אופרציה מלאה',
+    's10-title': 'הזדמנות שוק',
+    's11-title': 'Free → Pro → Max',
+    's12-title': '5 שלבי גדילה',
+    's13-title': 'שיחה — לא מכירה',
+    's1-sub': 'לחץ על כל בעיה לפירוט',
+    's2-sub': 'לחץ על כל מודול לפירוט',
+    's3-sub': '3 מערכות מחוברות · לחץ על כל שלב',
+    's4-sub': 'לחץ על כל שכבה לפירוט',
+    's5-sub': 'מוקאפ אינטראקטיבי · לחץ על כל element',
+    's6-sub': 'מערכת CRM שלמה לניהול שיפוצים · לחץ על כל מודול',
+    's7-sub': 'TurboTenant: 900K+ משכירים, $12/mo · אנחנו: TurboTenant + Deal Pipeline + AI',
+    's8-sub': 'לחץ על כל שכבה לפירוט · AI פועל בכל 3 המערכות',
+    's9-sub': 'Max tier · VA + Finders + Bots במערכת · לחץ על כל מודול',
+    's10-sub': 'נתונים מאומתים · לחץ על נתון לפירוט',
+    's11-sub': 'לחץ על tier לפירוט',
+    's12-sub': 'לחץ על כל שלב לפירוט',
+    's13-sub': 'לחץ על כל חלק · נבנה במיוחד לפגישה זו',
+  }
+};
+let cur=0;const N=14;
+let lang='he';
+
+function toggleLang(){ setLang(lang==='he'?'en':'he'); }
+
+function setLang(l){
+  lang=l;
+  document.documentElement.dir=l==='he'?'rtl':'ltr';
+  document.documentElement.lang=l;
+  const btn=document.getElementById('lang-btn');
+  if(btn) btn.textContent=l==='he'?'EN':'עב';
+  applyTrans(l);
+}
+
+function applyTrans(l){
+  if(!TRANS[l]) return;
+  Object.entries(TRANS[l]).forEach(([id,txt])=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent=txt;
+  });
+  // Also apply data-he/data-en attributes
+  document.querySelectorAll('[data-he],[data-en]').forEach(el=>{
+    const txt=el.getAttribute('data-'+l);
+    if(txt) el.textContent=txt;
+  });
+}
+
+
+function init(){
+  const d=document.getElementById('dots');
+  for(let i=0;i<N;i++){
+    const x=document.createElement('div');
+    x.className='dot'+(i===0?' on':'');
+    x.onclick=()=>go(i);
+    x.style.cursor='pointer';
+    d.appendChild(x);
+  }
+}
+function go(n){
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('on',i===n));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===n));
+  cur=n;
+  document.getElementById('ctr').textContent=(n+1)+' / '+N;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nxt(){if(cur<N-1)go(cur+1);}
+function prv(){if(cur>0)go(cur-1);}
+function tog(id){const el=document.getElementById(id);if(el)el.classList.toggle('on');}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')nxt();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prv();
+});
+init();
+</script>
+</body>
+</html>
